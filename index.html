@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegancia Barbería Colombia Style</title>
+  <meta name="theme-color" content="#09090b" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #121216;
+      --card-2: #18181f;
+      --border: #2a2a17;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --co-y: #fcd116;
+      --co-b: #003893;
+      --co-r: #ce1126;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d190a 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .flag-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--co-y) 0 50%, var(--co-b) 50% 75%, var(--co-r) 75% 100%);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--bg);
+      background: linear-gradient(135deg, #f3d673, var(--gold));
+    }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: var(--gold-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #f3d673, var(--gold));
+      color: #09090b;
+      border: none;
+    }
+    button.ghost { background: transparent; border-color: #3f3f46; color: var(--muted); }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+    .tabs { display: flex; gap: 8px; margin: 14px 0; }
+    .tabs button.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px dashed #52525b;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-2);
+    }
+    .stamp.done {
+      border-style: solid;
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(212,175,55,0.08));
+      color: #fde68a;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #222229;
+      font-size: 0.92rem;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .plan {
+      background: var(--card-2);
+      border: 1px solid #2e2e38;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .plan strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select {
+      flex: 1;
+      min-width: 140px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #3f3f46;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #25252e; }
+    th { color: var(--gold); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--card-2); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi b { display: block; font-size: 1.15rem; color: var(--gold); }
+    .qr-box { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+    .alert {
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+    }
+    .alert.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="monogram">EB</div>
+        <div>
+          <h1>Elegancia Barbería Colombia Style</h1>
+          <div class="sub">Cortes clásicos, degradados y estilo VIP</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me" target="_blank">Agendar Hora</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button id="btn-client" class="active" onclick="switchTab('client')">Vista Cliente</button>
+      <button id="btn-admin" class="ghost" onclick="switchTab('admin')">Panel Barbero</button>
+    </div>
+
+    <!-- VISTA CLIENTE -->
+    <div id="tab-client">
+      <div class="grid">
+        <div class="card">
+          <h2>Tarjeta de Fidelidad</h2>
+          <p class="sub">Junta 5 sellos y tu <strong>6to corte es GRATIS</strong>.</p>
+          <div class="stamps" id="stamp-list"></div>
+          <div class="actions">
+            <button class="primary" onclick="addStamp()">+ Sumar Sello</button>
+            <button class="ghost" onclick="resetStamps()">Canjear / Reiniciar</button>
+          </div>
+          <div id="stamp-msg" class="alert">Te faltan 5 visitas para tu corte gratis.</div>
+        </div>
+
+        <div class="card">
+          <h2>Servicios y Precios</h2>
+          <div class="price-row"><span>Corte Clásico / Fade</span><strong>$10.000</strong></div>
+          <div class="price-row"><span>Corte + Barba Express</span><strong>$14.000</strong></div>
+          <div class="price-row"><span>Perfilado de Barba + Toalla</span><strong>$6.000</strong></div>
+          <div class="price-row"><span>Cejas con Navaja</span><strong>$2.500</strong></div>
+          <div class="price-row"><span>Limpieza Facial Express</span><strong>$7.000</strong></div>
+          <div class="note">* Precios referenciales en pesos chilenos (CLP).</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h2>Planes Mensuales VIP</h2>
+        <div class="plans">
+          <div class="plan">
+            <strong>Plan Ejecutivo</strong>
+            <div class="sub">2 cortes al mes + cejas</div>
+            <div style="margin-top: 6px; font-weight: 700;">$18.000 / mes</div>
+          </div>
+          <div class="plan">
+            <strong>Plan Impecable</strong>
+            <div class="sub">4 cortes al mes (1 semanal)</div>
+            <div style="margin-top: 6px; font-weight: 700;">$32.000 / mes</div>
+          </div>
+          <div class="plan">
+            <strong>Plan Full Estilo</strong>
+            <div class="sub">4 cortes + 4 barbas + toalla caliente</div>
+            <div style="margin-top: 6px; font-weight: 700;">$45.000 / mes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL BARBERO -->
+    <div id="tab-admin" class="hidden">
+      <div class="kpis">
+        <div class="kpi"><b id="kpi-count">0</b><span class="sub">Cortes Hoy</span></div>
+        <div class="kpi"><b id="kpi-total">$0</b><span class="sub">Caja del Día</span></div>
+        <div class="kpi"><b id="kpi-avg">$0</b><span class="sub">Ticket Promedio</span></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Registrar Servicio</h2>
+          <div class="row">
+            <input type="text" id="in-name" placeholder="Nombre del cliente" />
+            <select id="in-service">
+              <option value="10000">Corte Clásico / Fade ($10.000)</option>
+              <option value="14000">Corte + Barba ($14.000)</option>
+              <option value="6000">Barba + Toalla ($6.000)</option>
+              <option value="2500">Cejas ($2.500)</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="addSale()">Guardar Registro</button>
+            <button class="danger" onclick="clearSales()">Limpiar Caja</button>
+          </div>
+
+          <div class="qr-box">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2" />
+            </svg>
+            <div>
+              <strong>Código QR del Local</strong>
