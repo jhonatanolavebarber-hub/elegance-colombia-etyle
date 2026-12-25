@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegancia Barbería Colombia Style</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Elegancia Barbería" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #121216;
+      --card-2: #18181f;
+      --border: #2a2a17;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --co-y: #fcd116;
+      --co-b: #003893;
+      --co-r: #ce1126;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d190a 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .flag-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--co-y) 0 50%, var(--co-b) 50% 75%, var(--co-r) 75% 100%);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; color: var(--bg); background: linear-gradient(135deg, #f3d673, var(--gold));
+    }
+    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      border: 1px solid rgba(212, 175, 55, 0.45); background: var(--gold-soft); color: var(--text);
+      padding: 9px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.9rem;
+    }
+    button.primary { background: linear-gradient(135deg, #f3d673, var(--gold)); color: #09090b; border: none; }
+    button.ghost { background: transparent; border-color: #3f3f46; color: var(--muted); }
+    button.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .tabs { display: flex; gap: 8px; margin: 14px 0; }
+    .tabs button.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .stamp {
+      aspect-ratio: 1; border-radius: 12px; border: 1px dashed #52525b; display: grid; place-items: center;
+      font-weight: 700; color: var(--muted); background: var(--card-2);
+    }
+    .stamp.done {
+      border-style: solid; border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(212,175,55,0.08)); color: #fde68a;
+    }
+    .price-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #222229; font-size: 0.92rem; }
+    .price-row:last-child { border-bottom: none; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .plan { background: var(--card-2); border: 1px solid #2e2e38; border-radius: 12px; padding: 12px; }
+    .plan strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select {
+      flex: 1; min-width: 150px; background: var(--card-2); color: var(--text);
+      border: 1px solid #3f3f46; border-radius: 10px; padding: 9px 11px; font-size: 0.92rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #25252e; }
+    th { color: var(--gold); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--card-2); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi b { display: block; font-size: 1.15rem; color: var(--gold); }
+    .qr-box { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="monogram">EB</div>
+        <div>
+          <h1>Elegancia Barbería Colombia Style</h1>
+          <div class="sub">Fidelización · Membresías · Panel de Barbero</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="installBtn" class="primary hidden" type="button">Instalar app</button>
+        <a class="btn" href="https://wa.me/56973358088" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Vistas">
+      <button id="tabClient" class="active" type="button">Vista Cliente</button>
+      <button id="tabBarber" type="button">Panel Barbero</button>
+    </nav>
+
+    <section id="clientView">
+      <div class="grid">
+        <div class="card">
+          <h2>Tarjeta de 10 Sellos</h2>
+          <div class="row">
+            <select id="clientSelect"></select>
+          </div>
+          <div id="stampStatus" class="sub"></div>
+          <div id="stampsGrid" class="stamps"></div>
+          <div class="qr-box">
+            <canvas id="qrCanvas" width="96" height="96"></canvas>
+            <div>
+              <strong id="clientNameLabel">Cliente</strong>
+              <div class="sub" id="clientMetaLabel">Plan Básica · 0 sellos</div>
+              <div class="note">El 10.º corte es gratis al completar la tarjeta.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Servicios y Tarifas</h2>
+          <div class="price-row"><span>Cejas</span><strong>$3.000</strong></div>
+          <div class="price-row"><span>Masaje en sillón (15 min)</span><strong>$3.000</strong></div>
+          <div class="price-row"><span>Corte sencillo</span><strong>$12.000</strong></div>
+          <div class="price-row"><span>Corte con diseño</span><strong>$15.000</strong></div>
+          <div class="price-row"><span>Corte con limpieza facial</span><strong>$17.000</strong></div>
+          <div class="price-row"><span>Corte con barba</span><strong>$18.000</strong></div>
+          <div class="price-row"><span>Corte Premium</span><strong>$20.000</strong></div>
+          <div class="note">Consultar tarifa especial de cortes los días domingo.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Planes de Membresía</h2>
+        <div class="plans">
+          <div class="plan"><strong>Básica</strong><span class="sub">Acceso a sellos y promos de temporada.</span></div>
+          <div class="plan"><strong>Pro</strong><span class="sub">Prioridad en agenda y beneficios en cortes + barba.</span></div>
+          <div class="plan"><strong>VIP Oro</strong><span class="sub">Trato preferencial, facial y atención destacada.</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Historial del Cliente</h2>
+        <table>
+          <thead><tr><th>Fecha</th><th>Detalle</th><th>Monto</th></tr></thead>
+          <tbody id="clientHistory"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="barberView" class="hidden">
+      <div class="kpis">
+        <div class="kpi"><b id="kpiClients">0</b><span class="sub">Clientes</span></div>
+        <div class="kpi"><b id="kpiStamps">0</b><span class="sub">Sellos activos</span></div>
+        <div class="kpi"><b id="kpiRevenue">$0</b><span class="sub">Ingresos</span></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Nuevo Cliente</h2>
+          <div class="row">
+            <input id="newName" placeholder="Nombre del cliente" />
+            <input id="newPhone" placeholder="Teléfono (+56...)" />
+          </div>
+          <div class="row">
+            <select id="newPlan">
+              <option value="Básica">Básica</option>
+              <option value="Pro">Pro</option>
+              <option value="VIP Oro">VIP Oro</option>
+            </select>
+            <button id="addClientBtn" class="primary" type="button">Crear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Registrar Atención</h2>
+          <div class="row">
+            <select id="barberClientSelect"></select>
+            <select id="serviceSelect">
+              <option value="Corte sencillo|12000">Corte sencillo ($12.000)</option>
+              <option value="Corte con diseño|15000">Corte con diseño ($15.000)</option>
+              <option value="Corte con limpieza facial|17000">Limpieza facial ($17.000)</option>
+              <option value="Corte con barba|18000">Corte con barba ($18.000)</option>
+              <option value="Corte Premium|20000">Corte Premium ($20.000)</option>
+              <option value="Cejas|3000">Cejas ($3.000)</option>
+              <option value="Masaje sillón 15 min|3000">Masaje sillón ($3.000)</option>
+            </select>
+          </div>
+          <div class="row">
+            <button id="addStampBtn" class="primary" type="button">+1 Sello y registrar</button>
+            <button id="redeemBtn" type="button">Canjear 10.º gratis</button>
+            <button id="resetBtn" class="ghost" type="button">Reiniciar tarjeta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Registros y Respaldo</h2>
+        <div class="row">
+          <button id="exportCsvBtn" type="button">Exportar CSV</button>
+          <button id="wipeBtn" class="danger" type="button">Borrar datos locales</button>
+        </div>
+        <table>
+          <thead><tr><th>Cliente</th><th>Plan</th><th>Sellos</th><th>Visitas</th></tr></thead>
+          <tbody id="barberTable"></tbody>
+        </table>
+      </div>
+    </
+    state.appointments = Array.isArray(state.appointments) ? state.appointments : [];
+
+    function renderAppointments() {
+      const tbody = document.getElementById("apptList");
+      if (!tbody) return;
+      tbody.innerHTML = state.appointments.length
+        ? state.appointments.map(a => `<tr><td>${a.date} ${a.time}</td><td>${a.name}</td><td>${a.service}</td></tr>`).join("")
+        : `<tr><td colspan="3" class="sub">Sin citas agendadas.</td></tr>`;
+    }
+
+    document.getElementById("addApptBtn").addEventListener("click", () => {
+      const name = document.getElementById("apptName").value.trim();
+      const date = document.getElementById("apptDate").value;
+      const time = document.getElementById("apptTime").value;
+      const service = document.getElementById("apptService").value;
+      if (!name || !date || !time) return;
+      state.appointments.push({ name, date, time, service });
+      document.getElementById("apptName").value = "";
+      saveData();
+      renderAppointments();
+    });
+
+    const _renderBase = render;
+    render = function () {
+      _renderBase();
+      renderAppointments();
+    };
+    renderAppointments();
