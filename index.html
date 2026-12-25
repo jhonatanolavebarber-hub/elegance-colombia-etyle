@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegancia Barbería Colombia Style</title>
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-card: #0e0e0e;
+      --bg-card-2: #151515;
+      --gold: #ffd700;
+      --gold-bright: #ffea70;
+      --gold-deep: #c9a200;
+      --gold-glow: 0 0 18px rgba(255, 215, 0, 0.28);
+      --text: #f8f8f8;
+      --muted: #a6a6a6;
+      --border: #262210;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .colombia-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #fcd116 0%, #fcd116 50%, #003893 50%, #003893 75%, #ce1126 75%, #ce1126 100%);
+    }
+
+    header {
+      padding: 20px 16px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: #080808;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .sub-brand { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .hours-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .install-wrap, .nav-tabs {
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .nav-tabs { display: flex; gap: 10px; }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #050505;
+      border-color: var(--gold);
+      box-shadow: var(--gold-glow);
+    }
+
+    main { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 { font-size: 1.12rem; color: var(--gold); margin-bottom: 10px; }
+    .note { font-size: 0.84rem; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+
+    .rules-box {
+      background: rgba(255, 215, 0, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #f3e5a6;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .price-list { display: grid; gap: 10px; }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg-card-2);
+      border-radius: 10px;
+      border: 1px solid #222;
+      cursor: pointer;
+    }
+
+    .price-item.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.22);
+      background: #1a1708;
+    }
+
+    .price-item .name { font-weight: 700; font-size: 0.95rem; }
+    .price-item .desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .price-item .val { font-weight: 800; color: var(--gold-bright); font-size: 1rem; white-space: nowrap; margin-left: 10px; }
+
+    .style-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #2c2814;
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #050505;
+      border-color: var(--gold);
+    }
+
+    .receipt-card {
+      background: #0a0a0a;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .receipt-card h3 { color: var(--gold-bright); font-size: 1rem; margin-bottom: 4px; }
+    .receipt-meta { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+
+    .bank-box {
+      background: var(--bg-card-2);
+      border: 1px solid #2a2510;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bank-title { color: var(--gold); font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+    .bank-line { font-size: 0.88rem; margin-bottom: 2px; }
+    .copy-row { display: flex; gap: 8px; margin-top: 8px; }
+
+    .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px dashed #4a4218;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #6b6333;
+    }
+
+    .stamp.filled {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #050505;
+      border-style: solid;
+      border-color: var(--gold-bright);
+      box-shadow: var(--gold-glow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.93rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .btn-sm { padding: 8px 10px; font-size: 0.82rem; margin-top: 0; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #050505; box-shadow: var(--gold-glow); }
+    .btn-wa { background: #25d366; color: #052611; }
+    .btn-outline { background: transparent; color: var(--gold-bright); border: 1px solid rgba(255, 215, 0, 0.45); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #2c2814;
+      background: #080808;
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+
+    .qr-wrap {
+      text-align: center;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      width: fit-content;
+      margin: 10px auto 0;
+      border: 2px solid var(--gold);
+    }
+
+    .qr-wrap img { display: block; width: 175px; height: 175px; }
+
+    .plans { display: grid; gap: 10px; }
+    .plan {
+      background: var(--bg-card-2);
+      border: 1px solid #2c2814;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plan strong { color: var(--gold-bright); }
+    .plan p { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .plan .plan-price { font-weight: 900; color: var(--gold); font-size: 1.05rem; white-space: nowrap; }
+
+    .history-list { display: grid; gap: 6px; margin-top: 10px; }
+    .history-item {
+      background: #0a0a0a;
+      border: 1px solid #24200f;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .arcade-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .arcade-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #2c2814;
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .arcade-tab.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #050505;
+      border-color: var(--gold);
+    }
+
+    .arcade-controls { display: flex; gap: 8px; margin-bottom: 10px; }
+    .arcade-panel { display: none; }
+    .arcade-panel.active { display: block; }
+
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+      background: #050505;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    canvas.game-canvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      background: #070707;
+      border-radius: 8px;
+      touch-action: none;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dpad button {
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      background: var(--bg-card-2);
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .dpad .empty { visibility: hidden; pointer-events: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--bg-card-2); border: 1px solid #2a2614; border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .stat .num { font-size: 1.2rem; font-weight: 900; color: var(--gold-bright); }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .client-box { background: var(--bg-card-2); border: 1px solid #2a2614; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .client-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .client-name { font-weight: 800; color: var(--gold-bright); }
+    .client-meta { font-size: 0.8rem; color: var(--muted); }
+    .badge-ok {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #050505;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--gold-glow);
+      font-size: 0.88rem;
+      display: none;
+      z-index: 999;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 16px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #paymentQrBox, #paymentQrBox * { visibility: visible; }
+      #paymentQrBox { position: fixed; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 20px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="colombia-bar"></div>
+
+  <header>
+    <div class="brand">Elegancia Barbería Colombia Style</div>
+    <div class="sub-brand">Cortes clásicos, fades, barba y estilo</div>
+    <div class="hours-badge">Horario: 10:00 AM a 9:00 PM</div>
+  </header>
+
+  <div class="install-wrap">
+    <button type="button" id="installAppBtn" class="btn btn-gold">Descargar / Instalar App</button>
+  </div>
+
+  <nav class="nav-tabs">
+    <button type="button" id="btnCliente" class="tab-btn active">Vista Cliente</button>
+    <button type="button" id="btnBarbero" class="tab-btn">Panel Barbero</button>
+  </nav>
+
+  <main>
+    <!-- VISTA CLIENTE -->
+    <section id="viewCliente" class="view active">
+      <div class="card">
+        <h2>1. Elige tu Corte, Estilo y Genera tu QR</h2>
+        <div class="rules-box">
+          <strong>Reglas rápidas:</strong> Horario de atención <strong>10:00 AM a 9:00 PM</strong> · Corte domingo <strong>$14.000</strong> · Adulto mayor <strong>$10.000</strong> · El 10.º corte gratis se canjea <strong>solo martes y miércoles</strong>.
+        </div>
+        <div id="serviceList" class="price-list"></div>
+
+        <p class="note" style="margin-top:12px; margin-bottom:4px;"><strong>Estilo preferido (opcional):</strong></p>
+        <div id="styleChips" class="style-chips"></div>
+
+        <input type="text" id="bookingName" placeholder="Tu nombre completo" />
+        <div class="row">
+          <input type="date" id="bookingDate" />
+          <input type="time" id="bookingTime" min="10:00" max="21:00" />
+        </div>
+        <p class="note" id="selectedSummary" style="color:var(--gold-bright); font-weight:700; margin-bottom:6px;">
+          Total a pagar: $12.000 (Corte Estándar · Low fade)
+        </p>
+        <button type="button" id="genPaymentQrBtn" class="btn btn-gold">Generar QR y Comprobante</button>
+        <button type="button" id="payAndBookBtn" class="btn btn-wa">Enviar Reserva y Comprobante por WhatsApp</button>
+
+        <div id="paymentQrBox" class="receipt-card" style="display:none;">
+          <h3>Comprobante de Corte · Elegancia Barbería</h3>
+          <div class="qr-wrap">
+            <img id="paymentQrImg" alt="QR de Corte" />
+          </div>
+          <div id="paymentQrInfo" class="receipt-meta"></div>
+          <button type="button" id="printReceiptBtn" class="btn btn-outline btn-sm no-print" style="margin-top:10px;">Imprimir / Guardar Comprobante</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Datos de Transferencia</h2>
+        <div class="bank-box">
+          <div class="bank-title">BancoEstado</div>
+          <div class="bank-line">Tipo: <strong>Cuenta Vista</strong></div>
+          <div class="bank-line">RUT / N°: <strong>25867225-9</strong></div>
+          <div class="copy-row">
+            <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="25867225-9">Copiar RUT</button>
+            <button type="button" class="btn btn-gold btn-sm copy-btn" data-copy="BancoEstado | Cuenta Vista | RUT: 25867225-9">Copiar Todo</button>
+          </div>
+        </div>
+        <div class="bank-box">
+          <div class="bank-title">Banco Mercado Pago</div>
+          <div class="bank-line">Tipo: <strong>Cuenta Vista</strong></div>
+          <div class="bank-line">RUT: <strong>25867225-9</strong></div>
+          <div class="bank-line">N° Cuenta: <strong>1011141111</strong></div>
+          <div class="copy-row">
+            <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="1011141111">Copiar N° Cuenta</button>
+            <button type="button" class="btn btn-gold btn-sm copy-btn" data-copy="Banco Mercado Pago | Cuenta Vista | RUT: 25867225-9 | Cuenta: 1011141111">Copiar Todo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Mi Registro de Cortes y Fidelidad</h2>
+        <p class="note">
+          Al completar <strong>10 sellos</strong>, tu corte gratis se canjea <strong>solo martes y miércoles</strong>.
+          Busca tu nombre o ID para ver tus cortes registrados.
+        </p>
+        <div class="row">
+          <input type="text" id="lookupName" placeholder="Tu nombre o ID (ej. JUAN-1234)" />
+          <button type="button" id="lookupBtn" class="btn btn-gold btn-sm" style="max-width:120px; margin-bottom:10px;">Ver Registro</button>
+        </div>
+        <div id="clientStamps" class="stamps-grid"></div>
+        <p id="clientStampStatus" class="note" style="text-align:center; margin-bottom:6px;"></p>
+        <div id="clientHistoryList" class="history-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. Arcade de Espera: Culebrita y Pac-Man</h2>
+        <div class="arcade-tabs">
+          <button type="button" class="arcade-tab active" data-arcade="snake">Culebrita (Snake)</button>
+          <button type="button" class="arcade-tab" data-arcade="pacman">Pac-Man Dorado</button>
+        </div>
+        <div class="arcade-controls">
+          <button type="button" id="pauseGameBtn" class="btn btn-outline btn-sm">Pausar</button>
+          <button type="button" id="soundToggleBtn" class="btn btn-outline btn-sm">Sonido: ON</button>
+        </div>
+
+        <div id="arcadeSnake" class="arcade-panel active">
+          <div class="stats">
+            <div class="stat"><div class="num" id="snakeScore">0</div><div class="lbl">Puntos</div></div>
+            <div class="stat"><div class="num" id="snakeBest">0</div><div class="lbl">Récord</div></div>
+            <div class="stat"><div class="num" id="snakeStatus">Listo</div><div class="lbl">Estado</div></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="snakeCanvas" class="game-canvas" width="300" height="300"></canvas>
+          </div>
+          <button type="button" id="snakeStartBtn" class="btn btn-gold">Iniciar / Reiniciar Culebrita</button>
+        </div>
+
+        <div id="arcadePacman" class="arcade-panel">
+          <div class="stats">
+            <div class="stat"><div class="num" id="pacScore">0</div><div class="lbl">Puntos</div></div>
+            <div class="stat"><div class="num" id="pacBest">0</div><div class="lbl">Récord</div></div>
+            <div class="stat"><div class="num" id="pacStatus">Listo</div><div class="lbl">Estado</div></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="pacCanvas" class="game-canvas" width="300" height="300"></canvas>
+          </div>
+          <button type="button" id="pacStartBtn" class="btn btn
