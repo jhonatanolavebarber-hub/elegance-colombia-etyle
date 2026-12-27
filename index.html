@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegancia Barbería Colombia Style</title>
+  <meta name="theme-color" content="#0b0b0b" />
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: rgba(18, 18, 18, 0.94);
+      --card-inner: rgba(26, 26, 26, 0.95);
+      --border: rgba(201, 162, 39, 0.35);
+      --gold: #c9a227;
+      --gold-soft: #d4b24c;
+      --text: #f3f0e6;
+      --muted: #b3aa92;
+      --wa: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='1.2' stroke-opacity='0.08'%3E%3Cpath d='M25 20l18 22M43 20L25 42'/%3E%3Ccircle cx='22' cy='46' r='5'/%3E%3Ccircle cx='46' cy='46' r='5'/%3E%3Crect x='82' y='16' width='14' height='36' rx='7'/%3E%3Cpath d='M82 26l14-6M82 36l14-6M82 46l14-6'/%3E%3Cpath d='M22 86h36M26 86v10M32 86v10M38 86v10M44 86v10M50 86v10M56 86v10'/%3E%3Cpath d='M78 88l22-10 4 8-22 10z'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    .colombia-stripe {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #fcd116 0% 50%, #003893 50% 75%, #ce1126 75% 100%);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(201, 162, 39, 0.08);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--gold-soft);
+      font-size: 26px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .quote-box {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-style: italic;
+      font-size: 13.5px;
+      color: #e8e0c9;
+      margin-bottom: 12px;
+    }
+
+    .hours-pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: rgba(201, 162, 39, 0.1);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a227, #a88318);
+      color: #111;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #0b2214;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #c9a227, #a88318);
+      color: #111;
+      border-color: transparent;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      color: var(--gold-soft);
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .rules-box {
+      background: rgba(201, 162, 39, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #e6dec8;
+      margin-bottom: 12px;
+    }
+
+    .service-item {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--card-inner);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 10px;
+    }
+
+    .service-item.selected {
+      border-color: var(--gold);
+      background: rgba(201, 162, 39, 0.12);
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .service-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .service-price {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-bottom: 9px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .total-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin: 8px 0 10px;
+      text-align: center;
+    }
+
+    .qr-box {
+      display: none;
+      text-align: center;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+    }
+
+    .qr-box img {
+      max-width: 170px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .bank-box {
+      background: var(--card-inner);
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bank-title {
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .bank-info {
+      font-size: 12.5px;
+      color: #e4ddca;
+      margin-bottom: 8px;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stamp.filled {
+      background: linear-gradient(135deg, #c9a227, #a88318);
+      color: #111;
+      border-color: transparent;
+    }
+
+    .member-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--card-inner);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+
+    .member-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+
+    .member-price {
+      font-weight: 800;
+      color: var(--gold-soft);
+      font-size: 14.5px;
+    }
+
+    .member-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .client-row {
+      background: var(--card-inner);
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .client-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #1a1a1a;
+      color: var(--gold-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.danger {
+      border-color: #ce1126;
+      color: #ff6b7a;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 14px 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="colombia-stripe"></div>
+
+  <div class="container">
+    <header>
+      <div class="badge">Casa de Estilo y Respeto</div>
+      <h1>ELEGANCIA BARBERÍA<br />COLOMBIA STYLE</h1>
+      <div class="subtitle">Cortes clásicos, fades, barba y asesoría de imagen</div>
+      <div class="quote-box">
+        “A veces un buen corte no solo cambia cómo te ves: te devuelve el ánimo, la calma y la frente en alto para seguir adelante.”
+      </div>
+      <div class="hours-pill">Horario: 10:00 AM a 9:00 PM</div>
+    </header>
+
+    <button id="installBtn" class="btn btn-gold" onclick="alert('Para instalar en tu teléfono: abre el menú del navegador y toca \"Agregar a la pantalla principal\".')">
+      Descargar / Instalar App
+    </button>
+
+    <div class="tabs">
+      <button id="tabClient" class="tab-btn active" onclick="switchView('client')">Vista Cliente</button>
+      <button id="tabBarber" class="tab-btn" onclick="switchView('barber')">Panel Barbero</button>
+    </div>
+
+    <!-- VISTA CLIENTE -->
+    <div id="clientView">
+      <!-- 1. SERVICIOS -->
+      <section class="card">
+        <h2>1. Elige tu Corte, Estilo y Genera tu QR</h2>
+        <div class="rules-box">
+          <strong>Reglas rápidas:</strong> Horario <strong>10:00 AM a 9:00 PM</strong> · Corte domingo <strong>$14.000</strong> · Adulto mayor <strong>$10.000</strong> · Servicios ordenados de menor a mayor.
+        </div>
+
+        <div id="servicesList"></div>
+
+        <div style="font-size:12.5px; color:var(--muted); margin-top:10px;">Preferencia de terminación (opcional):</div>
+        <div class="chips" id="finishChips">
+          <button type="button" class="chip active" onclick="selectChip(this)">Low fade</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Mid fade</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Taper</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Asesoría de estilo</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Diseño</button>
+          <button type="button" class="chip" onclick="selectChip(this)">Marcado</button>
+        </div>
+
+        <input id="clientName" type="text" placeholder="Tu nombre completo" />
+        <input id="clientRut" type="text" placeholder="Tu RUT (ej: 12.345.678-9) para fidelidad" oninput="formatRutInput(this)" />
+        <div class="row-2">
+          <input id="clientDate" type="date" />
+          <input id="clientTime" type="time" />
+        </div>
+
+        <select id="payMethod">
+          <option value="Transferencia Bancaria">Pago: Transferencia Bancaria</option>
+          <option value="Tarjeta Débito/Crédito en el local">Pago: Tarjeta Débito / Crédito (en el local)</option>
+          <option value="Link de Pago Tarjeta (Mercado Pago)">Pago: Tarjeta vía Link Mercado Pago (por WhatsApp)</option>
+        </select>
+
+        <div class="total-line" id="totalDisplay">Total a pagar: $12.000 (Corte Estándar · Low fade)</div>
+
+        <button class="btn btn-gold" style="margin-bottom:8px;" onclick="generateQR()">Generar QR y Comprobante</button>
+        <button class="btn btn-wa" onclick="sendWhatsApp()">Enviar Reserva y Comprobante por WhatsApp</button>
+
+        <div id="qrBox" class="qr-box">
+          <div style="font-weight:800; font-size:13px;">Comprobante QR de Reserva</div>
+          <img id="qrImg" src="" alt="QR Reserva" />
+          <div id="qrText" style="font-size:11.5px;"></div>
+        </div>
+      </section>
+
+      <!-- 2. PAGOS -->
+      <section class="card">
+        <h2>2. Datos de Transferencia y Pago con Tarjeta</h2>
+
+        <div class="bank-box">
+          <div class="bank-title">BancoEstado</div>
+          <div class="bank-info">Tipo: Cuenta Vista<br />RUT / N°: <strong>25867225-9</strong></div>
+          <div class="row-2">
+            <button class="btn btn-outline" onclick="copyText('25867225-9', 'RUT BancoEstado copiado')">Copiar RUT</button>
+            <button class="btn btn-gold" onclick="copyText('BancoEstado\nCuenta Vista\nRUT: 25867225-9', 'Datos BancoEstado copiados')">Copiar Todo</button>
+          </div>
+        </div>
+
+        <div class="bank-box">
+          <div class="bank-title">Banco Mercado Pago</div>
+          <div class="bank-info">Tipo: Cuenta Vista<br />RUT: <strong>25867225-9</strong><br />N° Cuenta: <strong>1011141111</strong></div>
+          <div class="row-2">
+            <button class="btn btn-outline" onclick="copyText('1011141111', 'N° Cuenta copiado')">Copiar N° Cuenta</button>
+            <button class="btn btn-gold" onclick="copyText('Banco Mercado Pago\nCuenta Vista\nRUT: 25867225-9\nN° Cuenta: 1011141111', 'Datos Mercado Pago copiados')">Copiar Todo</button>
+          </div>
+        </div>
+
+        <div class="bank-box" style="margin-bottom:0;">
+          <div class="bank-title">Pago con Tarjeta (Débito / Crédito)</div>
+          <div class="bank-info">
+            Aceptamos tarjetas de <strong>Débito y Crédito</strong> directamente en el local o vía <strong>Link de Pago Mercado Pago</strong> solicitado por WhatsApp.
+          </div>
+          <button class="btn btn-outline" onclick="requestCardLink()">Solicitar Link de Pago con Tarjeta</button>
+        </div>
+      </section>
+
+      <!-- 3. FIDELIDAD -->
+      <section class="card">
+        <h2>3. Mi Registro de Cortes y Fidelidad</h2>
+        <div class="rules-box">
+          <strong>Condiciones del Programa de Fidelidad:</strong> La acumulación de sellos (10.º corte gratis, canjeable <strong>solo martes y miércoles</strong>) aplica <strong>exclusivamente para clientes que abonen el valor de Corte Estándar o servicio individual de tarifa única</strong>. No acumulable con membresías mensuales ni promociones especiales.
+        </div>
+
+        <div class="row-2" style="grid-template-columns: 2fr 1fr;">
+          <input id="lookupInput" type="text" placeholder="Busca por RUT o Nombre" />
+          <button class="btn btn-gold" style="margin-bottom:9px;" onclick="lookupClient()">Ver Registro</button>
+        </div>
+
+        <div id="stampsGrid" class="stamps-grid"></div>
+        <div id="lookupResult" style="font-size:12.5px; color:var(--muted); text-align:center;">
+          Ingresa tu RUT o nombre para consultar tus sellos y membresías.
+        </div>
+      </section>
+
+      <!-- 4. MEMBRESÍAS -->
+      <section class="card">
+        <h2>4. Membresías Mensuales</h2>
+
+        <div class="member-card">
+          <div class="member-head">
+            <span class="member-name">Básica</span>
+            <span class="member-price">$23.000</span>
+          </div>
+          <div class="member-desc">2 cortes estándar al mes (normal $24.000 · ahorras $1.000).</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-head">
+            <span class="member-name">Pro</span>
+            <span class="member-price">$32.000</span>
+          </div>
+          <div class="member-desc">2 cortes + barba al mes (normal $36.000 · ahorras $4.000).</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-head">
+            <span class="member-name">VIP Oro</span>
+            <span class="member-price">$44.000</span>
+          </div>
+          <div class="member-desc">
+            4 cortes estándar al mes + prioridad de hora + <strong>bebida de cortesía</strong> + <strong>derecho a colorimetría cada 3 membresías pagadas</strong>.
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-head">
+            <span class="member-name">Corte y Barba</span>
+            <span class="member-price">$60.000</span>
+          </div>
+          <div class="member-desc">Cortes y barba mensuales con tratamiento facial y masaje en silla profesional.</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-head">
+            <span class="member-name">VIP Oro Premium (Ilimitada)</span>
+            <span class="member-price">Consultar</span>
+          </div>
+          <div class="member-desc">Cortes mensuales ilimitados (con o sin barba), limpieza facial con máscara LED, masaje en silla y bebidas.</div>
+        </div>
+
+        <button class="btn btn-gold" onclick="consultMembership()">Consultar o Activar Membresía</button>
+      </section>
+
+      <!-- 5. UBICACIÓN -->
+      <section class="card">
+        <h2>5. Ubicación y Cómo Llegar</h2>
+        <div style="font-size:13px; color:#e4ddca; margin-bottom:10px;">
+          Elegancia Barbería Colombia Style · Camilo Henríquez 835, Valdivia, Chile
+        </div>
+        <div class="row-2">
+          <a class="btn btn-gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Camilo+Henriquez+835,+Valdivia,+Chile">Google Maps</a>
+          <a class="btn btn-outline" target="_blank" href="https://waze.com/ul?q=Camilo+Henriquez+835+Valdivia+Chile">Abrir en Waze</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL BARBERO -->
+    <div id="barberView" class="hidden">
+      <section id="pinGate" class="card">
+        <h2>Acceso Panel Barbero</h2>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Ingresa el PIN de barbero (por defecto: <strong>1234</strong>).</p>
+        <input id="pinInput" type="password" placeholder="PIN" />
+        <button class="btn btn-gold" onclick="unlockBarber()">Ingresar</button>
+      </section>
+
+      <div id="barberPanel" class="hidden">
+        <section class="card">
+          <h2>Registrar / Guardar Cliente</h2>
+          <input id="bRut" type="text" placeholder="RUT (ej: 12.345.678-9)" oninput="formatRutInput(this)" />
+          <input id="bName" type="text" placeholder="Nombre completo del cliente" />
+          <button class="btn btn-gold" onclick="saveClient()">Guardar Cliente</button>
+        </section>
+
+        <section class="card">
+          <h2>Clientes Guardados</h2>
+          <input id="bSearch" type="text" placeholder="Buscar por RUT o nombre..." oninput="renderClients()" />
+          <div id="clientsList"></div>
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="exportCSV()">Exportar Respaldo CSV</button>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      Elegancia Barbería Colombia Style · Camilo Henríquez 835, Valdivia · 10:00 AM - 9:00 PM · WhatsApp +56 9 7335 8088
+    </footer>
+  </div>
+
+  <script>
+    const WA_NUMBER = '56973358088';
+    const BARBER_PIN = '1234';
+    const STORAGE_KEY = 'elegancia_barberia_clients_v2';
+
+    const SERVICES = [
+      { id: 'masaje', name: 'Masaje en Silla Profesional', desc: 'Sesión relajante en silla de masajes', price: 3000 },
+      { id: 'adulto', name: 'Corte Adulto Mayor', desc: 'Tarifa preferencial', price: 10000 },
+      { id: 'led', name: 'Limpieza Facial con Máscara LED', desc: 'Tratamiento facial revitalizante', price: 10000 },
+      { id: 'estandar', name: 'Corte Estándar', desc: 'Low fade, mid fade, taper o clásico', price: 12000 },
+      { id: 'domingo', name: 'Corte Domingo', desc: 'Tarifa especial día domingo', price: 14000 },
+      { id: 'diseno', name: 'Corte con Diseño', desc: 'Incluye marcado y líneas personalizadas', price: 15000 },
+      { id: 'barba', name: 'Corte + Barba', desc: 'Perfilado y terminación completa', price: 18000 },
+      { id: 'visos', name: 'Visos / Colorimetría', desc: 'Incluye $5.000 de descuento sobre tarifa normal', price: 50000 },
+      { id: 'rulos', name: 'Rulos Permanentes', desc: 'Incluye $5.000 de descuento sobre tarifa normal', price: 50000 }
+    ];
+
+    let selectedService = SERVICES[3]; // Corte Estándar
+    let selectedFinish = 'Low fade';
+
+    function formatCLP(n) {
+      return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatRutInput(el) {
+      let clean = el.value.replace(/[^0-9kK]/g, '').toUpperCase();
+      if (clean.length > 1) {
+        let body = clean.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        let dv = clean.slice(-1);
+        el.value = body + '-' + dv;
+      } else {
+        el.value = clean;
+      }
+    }
+
+    function normalizeRut(r) {
+      return (r || '').replace(/[^0-9kK]/g, '').toUpperCase();
+    }
+
+    function renderServices() {
+      const container = document.getElementById('servicesList');
+      container.innerHTML = '';
+      SERVICES.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'service-item' + (s.id === selectedService.id ? ' selected' : '');
+        div.onclick = () => {
+          selectedService = s;
+          renderServices();
+          updateTotal();
+        };
+        div.innerHTML = `
+          <div>
+            <div class="service-name">${s.name}</div>
+            <div class="service-desc">${s.desc}</div>
+          </div>
+          <div class="service-price">${formatCLP(s.price)}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectChip(btn) {
+      document.querySelectorAll('#finishChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      selectedFinish = btn.textContent;
+      updateTotal();
+    }
+
+    function updateTotal() {
+      document.getElementById('totalDisplay').textContent =
+        `Total a pagar: ${formatCLP(selectedService.price)} (${selectedService.name} · ${selectedFinish})`;
+    }
+
+    function generateQR() {
+      const name = document.getElementById('clientName').value.trim() || 'Cliente';
+      const rut = document.getElementById('clientRut').value.trim() || 'No informado';
+      const date = document.getElementById('clientDate').value || 'Por confirmar';
+      const time = document.getElementById('clientTime').value || 'Por confirmar';
+      const pay = document.getElementById('payMethod').value;
+
+      const payload = `ELEGANCIA BARBERIA | ${name} | RUT: ${rut} | ${selectedService.name} (${selectedFinish}) | ${formatCLP(selectedService.price)} | ${date} ${time} | ${pay}`;
+      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payload)}`;
+      document.getElementById('qrText').textContent = `${name} · ${selectedService.name} · ${formatCLP(selectedService.price)}`;
+      document.getElementById('qrBox').style.display = 'block';
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('clientName').value.trim() || 'Cliente';
+      const rut = document.getElementById('clientRut').value.trim() || 'No informado';
+      const date = document.getElementById('clientDate').value || 'Por confirmar';
+      const time = document.getElementById('clientTime').value || 'Por confirmar';
+      const pay = document.getElementById('payMethod').value;
+
+      const msg = `Hola Elegancia Barbería Colombia Style! Quiero confirmar mi reserva:\n• Nombre: ${name}\n• RUT: ${rut}\n• Servicio: ${selectedService.name} (${selectedFinish})\n• Total: ${formatCLP(selectedService.price)}\n• Fecha y hora: ${date} ${time}\n• Método de pago: ${pay}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function requestCardLink() {
+      const msg = `Hola! Quisiera solicitar el link de pago con tarjeta (Mercado Pago) para mi servicio: ${selectedService.name} (${formatCLP(selectedService.price)}).`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function consultMembership() {
+      const msg = 'Hola! Quisiera consultar o activar una membresía mensual en Elegancia Barbería Colombia Style.';
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyText(txt, okMsg) {
+      navigator.clipboard.writeText(txt).then(() => alert(okMsg)).catch(() => alert('No se pudo copiar automáticamente.'));
+    }
+
+    function getClients() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+
+    function setClients(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderStamps(count) {
+      const grid = document.getElementById('stampsGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const div = document.createElement('div');
+        div.className = 'stamp' + (i <= count ? ' filled' : '');
+        div.textContent = i === 10 ? '★' : i;
+        grid.appendChild(div);
+      }
+    }
+
+    function lookupClient() {
+      const q = document.getElementById('lookupInput').value.trim();
+      const qNorm = normalizeRut(q);
+      const clients = getClients();
+      const found = clients.find(c =>
+        (qNorm && normalizeRut(c.rut) === qNorm) ||
+        c.name.toLowerCase().includes(q.toLowerCase())
+      );
+
+      if (!found) {
+        renderStamps(0);
+        document.getElementById('lookupResult').textContent = 'No se encontró registro con ese RUT o nombre.';
+        return;
+      }
+
+      renderStamps(found.stamps);
+      document.getElementById('lookupResult').innerHTML =
+        `<strong>${found.name}</strong> (${found.rut}) · Sellos: <strong>${found.stamps}/10</strong> · Membresías VIP pagadas: <strong>${found.vipCount || 0}</strong>`;
+    }
+
+    function switchView(view) {
+      document.getElementById('clientView').classList.toggle('hidden', view !== 'client');
+      document.getElementById('barberView').classList.toggle('hidden', view !== 'barber');
+      document.getElementById('tabClient').classList.toggle('active', view === 'client');
+      document.getElementById('tabBarber').classList.toggle('active', view === 'barber');
+    }
+
+    function unlockBarber() {
+      if (document.getElementById('pinInput').value === BARBER_PIN) {
+        document.getElementById('pinGate').classList.add('hidden');
+        document.getElementById('barberPanel').classList.remove('hidden');
+        renderClients();
+      } else {
+        alert('PIN incorrecto');
+      }
+    }
+
+    function saveClient() {
+      const rut = document.getElementById('bRut').value.trim();
+      const name = document.getElementById('bName').value.trim();
+      if (!rut || !name) {
+        alert('Ingresa RUT y nombre completo del cliente.');
+        return;
+      }
+
+      const clients = getClients();
+      const norm = normalizeRut(rut);
+      const existing = clients.find(c => normalizeRut(c.rut) === norm);
+
+      if (existing) {
+        existing.name = name;
+        existing.rut = rut;
+      } else {
+        clients.push({ rut, name, stamps: 0, vipCount: 0 });
+      }
+
+      setClients(clients);
+      document.getElementById('bRut').value = '';
+      document.getElementById('bName').value = '';
+      renderClients();
+    }
+
+    function addStamp(rut) {
+      const clients = getClients();
+      const c = clients.find(x => x.rut === rut);
+      if (!c) return;
+      c.stamps = Math.min(10, (c.stamps || 0) + 1);
+      setClients(clients);
+      renderClients();
+    }
+
+    function redeemCut(rut) {
+      const clients = getClients();
+      const c = clients.find(x => x.rut === rut);
+      if (!c) return;
+      c.stamps = 0;
+      setClients(clients);
+      renderClients();
+    }
+
+    function addVipMonth(rut) {
+      const clients = getClients();
+      const c = clients.find(x => x.rut === rut);
+      if (!c) return;
+      c.vipCount = (c.vipCount || 0) + 1;
+      setClients(clients);
+      renderClients();
+    }
+
+    function deleteClient(rut) {
+      if (!confirm('¿Eliminar este cliente?')) return;
+      const clients = getClients().filter(x => x.rut !== rut);
+      setClients(clients);
+      renderClients();
+    }
+
+    function renderClients() {
+      const q = (document.getElementById('bSearch')?.value || '').toLowerCase();
+      const qNorm = normalizeRut(q);
+      const list = document.getElementById('clientsList');
+      const clients = getClients().filter(c =>
+        !q || c.name.toLowerCase().includes(q) || (qNorm && normalizeRut(c.rut).includes(qNorm))
+      );
+
+      if (!clients.length) {
+        list.innerHTML = '<div style="font-size:12.5px; color:var(--muted); text-align:center;">Sin clientes registrados aún.</div>';
+        return;
+      }
+
+      list.innerHTML = clients.map(c => {
+        const colorimetria = c.vipCount > 0 && c.vipCount % 3 === 0
+          ? '<span style="color:#fcd116; font-weight:800;"> · ¡Colorimetría disponible!</span>'
+          : '';
+        return `
+          <div class="client-row">
+            <div><strong>${c.name}</strong> · RUT: ${c.rut}</div>
+            <div>Sellos: <strong>${c.stamps}/10</strong> · Membresías VIP: <strong>${c.vipCount || 0}</strong>${colorimetria}</div>
+            <div class="client-actions">
+              <button class="mini-btn" onclick="addStamp('${c.rut}')">+1 Sello</button>
+              <button class="mini-btn" onclick="redeemCut('${c.rut}')">Canjear 10.º</button>
+              <button class="mini-btn" onclick="addVipMonth('${c.rut}')">+1 VIP Oro</button>
+              <button class="mini-btn danger" onclick="deleteClient('${c.rut}')">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const clients = getClients();
+      let csv = 'RUT,Nombre,Sellos,Membresias_VIP_Pagadas\n';
+      clients.forEach(c => {
+        csv += `"${c.rut}","${c.name}",${c.stamps || 0},${c.vipCount || 0}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'clientes_elegancia_barberia.csv';
+      a.click();
+    }
+
+    renderServices();
+    renderStamps(0);
+    updateTotal();
+  </script>
+</body>
+</html>
